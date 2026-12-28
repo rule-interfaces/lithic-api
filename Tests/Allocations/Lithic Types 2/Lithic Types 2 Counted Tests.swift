@@ -2,6 +2,7 @@
     import Benchmark
     import Binary
     import Cardinal
+    import Lithic_Types_1
     import Lithic_Types_2
     import Testing
 

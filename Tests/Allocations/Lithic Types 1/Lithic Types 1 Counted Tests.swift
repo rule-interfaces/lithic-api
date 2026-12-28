@@ -1,11 +1,27 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import Binary
+    import Byte
+    import JSON
     import Lithic
     import Lithic_Types_1
     import Testing
 
     extension Allocations {
+        @Test
+        func `Lithic Alternatives parse`() {
+            let alternatives = Lithic.Alternatives<Swift.Bool>(read: { _ throws(JSON.Error) in true }, write: { _ throws(JSON.Error) in JSON.null })
+            let sample = "{}".utf8.map(Byte.init(bitPattern:))
+            Self.record("Lithic.Alternatives.parse(_:)", expected: 0) {
+                let bytes = sample
+                let span = bytes.span
+                var events = JSON.Span.Stream(span)
+                do throws(JSON.Error) {
+                    Benchmark.consume(try alternatives.parse(&events))
+                } catch {}
+            }
+        }
+
         @Test
         func `Lithic PaymentCredentials customMirror`() {
             let value12: Swift::String = "a"
