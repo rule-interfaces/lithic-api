@@ -1,0 +1,497 @@
+{
+  "namespace": "Lithic",
+  "operations": {
+    "GET /v1/account_holders": "list",
+    "GET /v1/accounts": "list",
+    "GET /v1/cards/{card_token}/balances": "list",
+    "GET /v1/cards/{card_token}/financial_transactions": "list",
+    "GET /v1/cards": "list",
+    "GET /v1/balances": "list",
+    "GET /v1/card_programs": "list",
+    "GET /v1/card_bulk_orders": "list",
+    "GET /v1/digital_card_art": "list",
+    "GET /v1/disputes/{dispute_token}/evidences": "list",
+    "GET /v1/disputes": "list",
+    "GET /v1/transactions": "list",
+    "GET /v1/event_subscriptions/{event_subscription_token}/attempts": "list",
+    "GET /v1/event_subscriptions": "list",
+    "GET /v1/events/{event_token}/attempts": "list",
+    "GET /v1/events": "list",
+    "GET /v1/external_bank_accounts": "list",
+    "GET /v1/credit_products/{credit_product_token}/prime_rates": "list",
+    "GET /v1/financial_accounts/{financial_account_token}/balances": "list",
+    "GET /v1/financial_accounts/{financial_account_token}/financial_transactions": "list",
+    "GET /v1/financial_accounts/{financial_account_token}/holds": "list",
+    "GET /v1/financial_accounts/{financial_account_token}/statements/{statement_token}/line_items": "list",
+    "GET /v1/financial_accounts/{financial_account_token}/statements": "list",
+    "GET /v1/financial_accounts/{financial_account_token}/loan_tapes": "list",
+    "GET /v1/financial_accounts/{financial_account_token}/installment_plans/{installment_plan_token}/statements": "list",
+    "GET /v1/financial_accounts/{financial_account_token}/installment_plans": "list",
+    "GET /v1/financial_accounts/{financial_account_token}/interest_tier_schedule": "list",
+    "GET /v1/financial_accounts": "list",
+    "GET /v1/account_activity": "list",
+    "GET /v1/payments": "list",
+    "GET /v1/reports/settlement/details/{report_date}": "list",
+    "GET /v1/reports/settlement/network_totals": "list",
+    "GET /v1/tokenizations": "list",
+    "GET /v1/transaction_monitoring/cases/{case_token}/activity": "list",
+    "GET /v1/transaction_monitoring/cases/{case_token}/transactions": "list",
+    "GET /v1/transaction_monitoring/cases/{case_token}/files": "list",
+    "GET /v1/transaction_monitoring/cases": "list",
+    "GET /v1/transaction_monitoring/queues": "list",
+    "GET /v1/transfer_limits": "list",
+    "GET /v1/book_transfers": "list",
+    "GET /v1/external_payments": "list",
+    "GET /v1/management_operations": "list",
+    "GET /v1/network_programs": "list",
+    "GET /v1/funding_events": "list",
+    "GET /v2/auth_rules/{auth_rule_token}/backtests": "list",
+    "GET /v2/auth_rules/results": "list",
+    "GET /v2/auth_rules": "list",
+    "GET /v2/disputes": "list"
+  },
+  "steps": {
+    "/v1/account_holders/{account_holder_token}": "accountHolder",
+    "/v1/account_holders/{account_holder_token}/documents/{document_token}": "document",
+    "/v1/account_holders/{account_holder_token}/entities/{entity_token}": "entity",
+    "/v1/accounts/{account_token}": "account",
+    "/v2/auth_rules/{auth_rule_token}": "authRule",
+    "/v2/auth_rules/{auth_rule_token}/backtests/{auth_rule_backtest_token}": "backtest",
+    "/v1/cards/{card_token}": "card",
+    "/v1/card_programs/{card_program_token}": "cardProgram",
+    "/v1/cards/{card_token}/financial_transactions/{financial_transaction_token}": "financialTransaction",
+    "/v1/card_authorizations/{event_token}": "cardAuthorization",
+    "/v1/card_bulk_orders/{bulk_order_token}": "cardBulkOrder",
+    "/v1/digital_card_art/{digital_card_art_token}": "digitalCardArt",
+    "/v1/disputes/{dispute_token}": "dispute",
+    "/v1/disputes/{dispute_token}/evidences/{evidence_token}": "evidence",
+    "/v1/fraud/transactions/{transaction_token}": "transaction",
+    "/v1/transactions/{transaction_token}": "transaction",
+    "/v1/transactions/events/{event_token}": "event",
+    "/v1/event_subscriptions/{event_subscription_token}": "eventSubscription",
+    "/v1/events/{event_token}": "event",
+    "/v1/events/{event_token}/event_subscriptions/{event_subscription_token}": "eventSubscription",
+    "/v1/blockchain_recipients/{blockchain_recipient_token}": "blockchainRecipient",
+    "/v1/external_bank_accounts/{external_bank_account_token}": "externalBankAccount",
+    "/v1/credit_products/{credit_product_token}": "creditProduct",
+    "/v1/financial_accounts/{financial_account_token}": "financialAccount",
+    "/v1/financial_accounts/{financial_account_token}/financial_transactions/{financial_transaction_token}": "financialTransaction",
+    "/v1/holds/{hold_token}": "hold",
+    "/v1/financial_accounts/{financial_account_token}/statements/{statement_token}": "statement",
+    "/v1/financial_accounts/{financial_account_token}/loan_tapes/{loan_tape_token}": "loanTape",
+    "/v1/financial_accounts/{financial_account_token}/installment_plans/{installment_plan_token}": "installmentPlan",
+    "/v1/financial_accounts/{financial_account_token}/installment_plans/{installment_plan_token}/statements/{statement_token}": "statement",
+    "/v1/financial_accounts/{financial_account_token}/interest_tier_schedule/{effective_date}": "interestTierSchedule",
+    "/v1/account_activity/{transaction_token}": "accountActivity",
+    "/v1/payments/{payment_token}": "payment",
+    "/v1/reports/settlement/details/{report_date}": "details",
+    "/v1/reports/settlement/summary/{report_date}": "summary",
+    "/v1/reports/settlement/network_totals/{token}": "networkTotal",
+    "/v1/simulate/event_subscriptions/{event_subscription_token}": "eventSubscription",
+    "/v1/simulate/payments/{payment_token}": "payment",
+    "/v1/three_ds_authentication/{three_ds_authentication_token}": "threeDsAuthentication",
+    "/v1/tokenizations/{tokenization_token}": "tokenization",
+    "/v1/transaction_monitoring/cases/{case_token}": "case",
+    "/v1/transaction_monitoring/cases/{case_token}/comments/{comment_token}": "comment",
+    "/v1/transaction_monitoring/cases/{case_token}/files/{file_token}": "file",
+    "/v1/transaction_monitoring/queues/{queue_token}": "queue",
+    "/v1/book_transfers/{book_transfer_token}": "bookTransfer",
+    "/v1/external_payments/{external_payment_token}": "externalPayment",
+    "/v1/management_operations/{management_operation_token}": "managementOperation",
+    "/v1/network_programs/{network_program_token}": "networkProgram",
+    "/v1/funding_events/{funding_event_token}": "fundingEvent",
+    "/v2/disputes/{dispute_token}": "dispute"
+  },
+  "types": {
+    "address": "EntityAddress",
+    "individual": "EntityIndividual",
+    "event": "DisputeEvent",
+    "FinancialEvent": "DisputeFinancialEvent",
+    "card-transaction": "BaseCardTransaction",
+    "transaction-series": "DisputeTransactionSeries"
+  },
+  "corrections": {
+    "paths": {
+      "/v1/auth_stream/secret": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "secret": {
+                        "x-sensitive": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/cards": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "pin": {
+                      "x-sensitive": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/cards/search_by_pan": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "pan": {
+                      "x-sensitive": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/cards/{card_token}": {
+        "patch": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "pin": {
+                      "x-sensitive": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/event_subscriptions/{event_subscription_token}/secret": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "secret": {
+                        "x-sensitive": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/simulate/authorize": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "pan": {
+                      "x-sensitive": true
+                    },
+                    "pin": {
+                      "x-sensitive": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/simulate/credit_authorization_advice": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "pan": {
+                      "x-sensitive": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/simulate/return": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "pan": {
+                      "x-sensitive": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/simulate/tokenizations": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "cvv": {
+                      "x-sensitive": true
+                    },
+                    "pan": {
+                      "x-sensitive": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/three_ds_decisioning/secret": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "secret": {
+                        "x-sensitive": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/tokenization_decisioning/secret": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "secret": {
+                        "x-sensitive": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/tokenization_decisioning/secret/rotate": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "secret": {
+                        "x-sensitive": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "AccountHolderBusinessResponse": {
+          "properties": {
+            "government_id": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "Individual": {
+          "properties": {
+            "government_id": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "BusinessEntity": {
+          "properties": {
+            "government_id": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "KybDelegatedBusinessEntity": {
+          "properties": {
+            "government_id": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "individual-patch": {
+          "properties": {
+            "government_id": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "kyb-business-entity-patch": {
+          "properties": {
+            "government_id": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "individual": {
+          "properties": {
+            "government_id": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "kyb-business-entity": {
+          "properties": {
+            "government_id": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "pci_card_response": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/non_pci_card_response"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "pan": {
+                  "description": "Primary Account Number (PAN) (i.e. the card number). Customers must be PCI compliant to have PAN returned as a field in production. Please contact https://support.lithic.com/ for questions.",
+                  "example": "4111111289144142",
+                  "maxLength": 16,
+                  "minLength": 16,
+                  "type": "string",
+                  "x-sensitive": true
+                },
+                "cvv": {
+                  "description": "Three or four digit CVV printed on the card. Amex cards use four digit CVVs",
+                  "example": "776",
+                  "maxLength": 4,
+                  "minLength": 3,
+                  "type": "string",
+                  "x-sensitive": true
+                }
+              },
+              "examples": [
+                {
+                  "pan": "4111111289144142",
+                  "cvv": "776"
+                }
+              ]
+            }
+          ]
+        },
+        "schema": {
+          "properties": {
+            "pin": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "bank_verified_create_bank_account_api_request": {
+          "properties": {
+            "account_number": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "externally_verified_create_bank_account_api_request": {
+          "properties": {
+            "account_number": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "unverified_create_bank_account_api_request": {
+          "properties": {
+            "account_number": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "financial-account-response": {
+          "properties": {
+            "account_number": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "register_account_number_request": {
+          "properties": {
+            "account_number": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "wire_party_details": {
+          "properties": {
+            "account_number": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "simulate-authentication-request": {
+          "properties": {
+            "pan": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "payment-credentials": {
+          "properties": {
+            "value": {
+              "x-sensitive": true
+            },
+            "cvv": {
+              "x-sensitive": true
+            }
+          }
+        }
+      }
+    }
+  }
+}
