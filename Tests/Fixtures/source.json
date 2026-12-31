@@ -1,7 +1,7 @@
 [
   {
     "url": "https://raw.githubusercontent.com/lithic-com/lithic-openapi/main/lithic-openapi.yml",
-    "file": "Tests/Fixtures/lithic-openapi.yml"
+    "file": "Tests/Fixtures/openapi.yaml"
   },
   {
     "url": "https://raw.githubusercontent.com/lithic-com/lithic-openapi/main/LICENSE",

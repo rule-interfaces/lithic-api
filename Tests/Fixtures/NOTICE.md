@@ -1,7 +1,7 @@
 # Notice
 
-`lithic-openapi.yml` in this folder is Lithic's description of its API, copied unchanged from
-https://github.com/lithic-com/lithic-openapi, where it has the same name on `main`. The weekly update (`.github/workflows/update.yml`) copies it again, from the addresses in `source.json`, so the history of the file says when its copy was made.
+`openapi.yaml` in this folder is Lithic's description of its API, copied unchanged from
+https://github.com/lithic-com/lithic-openapi, where it is `lithic-openapi.yml` on `main`. The weekly update (`.github/workflows/update.yml`) copies it again, from the addresses in `source.json`, so the history of the file says when its copy was made.
 It is licensed under the Apache License 2.0, the text of which is in `LICENSE`, unchanged; the update stops when that
 text changes.
 
