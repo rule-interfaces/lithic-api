@@ -15,6 +15,11 @@
 
     extension `Lithic Tests` {
         @Test
+        func `the production origin is Lithic's API host`() throws {
+            #expect(try Lithic.origin() == IETF.RFC.`3986`.URI("https://api.lithic.com"))
+        }
+
+        @Test
         func `the client sends a whole request to Lithic, with the API key as it is`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
