@@ -125,4 +125,23 @@ extension `Lithic.API Tests` {
 
         #expect(try Lithic.Failure.refusal.parse(&response) == failure)
     }
+
+    @Test
+    func `a call that does not reach Lithic fails as unreachable`() async {
+        struct Offline: Swift.Error {}
+        let lithic = Lithic.Path(Lithic.API(sending: { _ in throw Offline() }))
+
+        await #expect(throws: Lithic.Failure.unreachable) {
+            _ = try await lithic.v1.status.get()
+        }
+    }
+
+    @Test
+    func `a reply that is not the status asked for fails as unreadable`() async {
+        let lithic = Self.answering(.ok, "not JSON")
+
+        await #expect(throws: Lithic.Failure.unreadable) {
+            _ = try await lithic.v1.status.get()
+        }
+    }
 }
