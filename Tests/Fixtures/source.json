@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/lithic-com/lithic-openapi/main/lithic-openapi.yml",
+    "file": "Tests/Fixtures/lithic-openapi.yml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/lithic-com/lithic-openapi/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
