@@ -1,33 +1,31 @@
 public import Coder
 public import IETF_RFC_9562
-public import Lithic_Contracts_2
+import Lithic_Contracts_2
 public import Lithic_Types
-public import Lithic_Types_2
+public import Lithic_Types_1
 
 extension Lithic.Path.V1.TransactionMonitoring.Case {
-    public struct Files: Sendable {
+    public struct Comment: Sendable {
         package let contract: LithicContracts.API
         package let caseToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let commentToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension Lithic.Path.V1.TransactionMonitoring.Case {
-    public var files: Lithic.Path.V1.TransactionMonitoring.Case.Files { .init(contract: contract, caseToken: caseToken) }
+    public func comment(_ commentToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.TransactionMonitoring.Case.Comment {
+        .init(contract: contract, caseToken: caseToken, commentToken: commentToken)
+    }
 }
 
-extension Lithic.Path.V1.TransactionMonitoring.Case.Files {
-    public func list(
-        startingAfter: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        endingBefore: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        pageSize: Int64? = nil
-    ) async throws(Lithic.Failure) -> LithicContracts2.V1.TransactionMonitoring.CasesValue.Files.Reply.List {
-        try await self.contract.v1.transactionMonitoring.casesValue.files.list(
+extension Lithic.Path.V1.TransactionMonitoring.Case.Comment {
+    public func update(comment: String, actorToken: String? = nil) async throws(Lithic.Failure) -> Lithic.CaseActivity {
+        try await self.contract.v1.transactionMonitoring.casesValue.comments.update(
             caseToken: self.caseToken,
-            LithicContracts2.V1.TransactionMonitoring.CasesValue.Files.Request.ListQuery(startingAfter: startingAfter, endingBefore: endingBefore, pageSize: pageSize)
+            commentToken: self.commentToken,
+            LithicContracts2.V1.TransactionMonitoring.CasesValue.Comments.Request.Update(comment: comment, actorToken: actorToken)
         )
     }
 
-    public func create(name: String) async throws(Lithic.Failure) -> Lithic.File {
-        try await self.contract.v1.transactionMonitoring.casesValue.files.create(caseToken: self.caseToken, LithicContracts2.V1.TransactionMonitoring.CasesValue.Files.Request.Create(name: name))
-    }
+    public func delete() async throws(Lithic.Failure) { try await self.contract.v1.transactionMonitoring.casesValue.comments.delete(caseToken: self.caseToken, commentToken: self.commentToken) }
 }

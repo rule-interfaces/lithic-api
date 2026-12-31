@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct NetworkInfo: Hashable, Sendable, JSON.Coded {
         public var acquirer: Lithic.NetworkInfo.Acquirer?
         public var amex: Lithic.NetworkInfo.Amex?
@@ -19,7 +19,7 @@ extension Lithic {
 }
 
 extension Lithic.NetworkInfo {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Acquirer: Hashable, Sendable, JSON.Coded {
         public var acquirerReferenceNumber: String?
         public var retrievalReferenceNumber: String?
@@ -32,7 +32,7 @@ extension Lithic.NetworkInfo {
 }
 
 extension Lithic.NetworkInfo {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Amex: Hashable, Sendable, JSON.Coded {
         public var transactionId: String?
         public var originalTransactionId: String?
@@ -45,7 +45,7 @@ extension Lithic.NetworkInfo {
 }
 
 extension Lithic.NetworkInfo {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Mastercard: Hashable, Sendable, JSON.Coded {
         public var banknetReferenceNumber: String?
         public var switchSerialNumber: String?
@@ -62,7 +62,7 @@ extension Lithic.NetworkInfo {
 }
 
 extension Lithic.NetworkInfo {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Visa: Hashable, Sendable, JSON.Coded {
         public var transactionId: String?
         public var originalTransactionId: String?

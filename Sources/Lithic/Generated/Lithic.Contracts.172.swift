@@ -1,20 +1,18 @@
-public import Coder
-public import IETF_RFC_9562
 import Lithic_Contracts_3
 public import Lithic_Types
-public import Lithic_Types_1
+public import Lithic_Types_2
 
 extension Lithic.Path.V1 {
-    public struct NetworkProgram: Sendable {
+    public struct FundingEvent: Sendable {
         package let contract: LithicContracts.API
-        package let networkProgramToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let fundingEventToken: String
     }
 }
 
 extension Lithic.Path.V1 {
-    public func networkProgram(_ networkProgramToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.NetworkProgram { .init(contract: contract, networkProgramToken: networkProgramToken) }
+    public func fundingEvent(_ fundingEventToken: String) -> Lithic.Path.V1.FundingEvent { .init(contract: contract, fundingEventToken: fundingEventToken) }
 }
 
-extension Lithic.Path.V1.NetworkProgram {
-    public func get() async throws(Lithic.Failure) -> Lithic.NetworkProgram { try await self.contract.v1.networkPrograms.get(networkProgramToken: self.networkProgramToken) }
+extension Lithic.Path.V1.FundingEvent {
+    public func get() async throws(Lithic.Failure) -> Lithic.FundingEventResponse { try await self.contract.v1.fundingEvents.get(fundingEventToken: self.fundingEventToken) }
 }

@@ -2,24 +2,19 @@ public import Coder
 public import IETF_RFC_9562
 import Lithic_Contracts_1
 public import Lithic_Types
-public import Lithic_Types_2
+public import Lithic_Types_1
 
-extension Lithic.Path.V1.Card {
-    public struct FinancialTransaction: Sendable {
+extension Lithic.Path.V1 {
+    public struct CardProgram: Sendable {
         package let contract: LithicContracts.API
-        package let cardToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        package let financialTransactionToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let cardProgramToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Lithic.Path.V1.Card {
-    public func financialTransaction(_ financialTransactionToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.Card.FinancialTransaction {
-        .init(contract: contract, cardToken: cardToken, financialTransactionToken: financialTransactionToken)
-    }
+extension Lithic.Path.V1 {
+    public func cardProgram(_ cardProgramToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.CardProgram { .init(contract: contract, cardProgramToken: cardProgramToken) }
 }
 
-extension Lithic.Path.V1.Card.FinancialTransaction {
-    public func get() async throws(Lithic.Failure) -> Lithic.FinancialAccountTransaction {
-        try await self.contract.v1.cards.financialTransactions.get(cardToken: self.cardToken, financialTransactionToken: self.financialTransactionToken)
-    }
+extension Lithic.Path.V1.CardProgram {
+    public func get() async throws(Lithic.Failure) -> Lithic.CardProgram { try await self.contract.v1.cardPrograms.get(cardProgramToken: self.cardProgramToken) }
 }

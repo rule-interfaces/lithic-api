@@ -6,7 +6,7 @@ public import JSON_Macros
 public import Lithic_Types_1
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct FinancialAccountCreditConfig: Hashable, Sendable, JSON.Coded {
         public var creditLimit: Int64?
         public var externalBankAccountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?

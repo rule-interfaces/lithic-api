@@ -1,32 +1,22 @@
 public import Coder
-public import IETF_RFC_3339
 public import IETF_RFC_9562
 import Lithic_Contracts_2
 public import Lithic_Types
 public import Lithic_Types_2
 
 extension Lithic.Path.V1.FinancialAccount {
-    public struct LoanTapes: Sendable {
+    public struct LoanTapeConfiguration: Sendable {
         package let contract: LithicContracts.API
         package let financialAccountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension Lithic.Path.V1.FinancialAccount {
-    public var loanTapes: Lithic.Path.V1.FinancialAccount.LoanTapes { .init(contract: contract, financialAccountToken: financialAccountToken) }
+    public var loanTapeConfiguration: Lithic.Path.V1.FinancialAccount.LoanTapeConfiguration { .init(contract: contract, financialAccountToken: financialAccountToken) }
 }
 
-extension Lithic.Path.V1.FinancialAccount.LoanTapes {
-    public func list(
-        begin: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>? = nil,
-        end: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>? = nil,
-        endingBefore: String? = nil,
-        pageSize: Int64? = nil,
-        startingAfter: String? = nil
-    ) async throws(Lithic.Failure) -> Lithic.LoanTapesResponse {
-        try await self.contract.v1.financialAccounts.loanTapes.list(
-            financialAccountToken: self.financialAccountToken,
-            LithicContracts2.V1.FinancialAccounts.LoanTapes.Request.ListQuery(begin: begin, end: end, endingBefore: endingBefore, pageSize: pageSize, startingAfter: startingAfter)
-        )
+extension Lithic.Path.V1.FinancialAccount.LoanTapeConfiguration {
+    public func get() async throws(Lithic.Failure) -> Lithic.LoanTapeConfiguration {
+        try await self.contract.v1.financialAccounts.loanTapeConfiguration.get(financialAccountToken: self.financialAccountToken)
     }
 }

@@ -7,7 +7,7 @@ import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct HoldEvent: Hashable, Sendable, JSON.Coded {
         public var token: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var type: Lithic.HoldEvent.TypeValue

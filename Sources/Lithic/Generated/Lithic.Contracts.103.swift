@@ -1,40 +1,37 @@
 public import Coder
 public import IETF_RFC_3339
 public import IETF_RFC_9562
-public import Lithic_Contracts_2
-public import Lithic_Types
+public import Lithic_Contracts_3
 public import Lithic_Types_2
 
 extension Lithic.Path.V1 {
-    public struct BookTransfers: Sendable {
+    public struct ExternalPayments: Sendable {
         package let contract: LithicContracts.API
     }
 }
 
 extension Lithic.Path.V1 {
-    public var bookTransfers: Lithic.Path.V1.BookTransfers { .init(contract: contract) }
+    public var externalPayments: Lithic.Path.V1.ExternalPayments { .init(contract: contract) }
 }
 
-extension Lithic.Path.V1.BookTransfers {
+extension Lithic.Path.V1.ExternalPayments {
     public func list(
-        category: LithicContracts2.V1.BookTransfers.Request.ListQuery.Category? = nil,
+        category: LithicContracts3.V1.ExternalPayments.Request.ListQuery.Category? = nil,
         financialAccountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
         businessAccountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        accountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        result: LithicContracts2.V1.BookTransfers.Request.ListQuery.Result? = nil,
-        status: LithicContracts2.V1.BookTransfers.Request.ListQuery.Status? = nil,
+        result: LithicContracts3.V1.ExternalPayments.Request.ListQuery.Result? = nil,
+        status: LithicContracts3.V1.ExternalPayments.Request.ListQuery.Status? = nil,
         begin: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         endingBefore: String? = nil,
         end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         pageSize: Int64? = nil,
         startingAfter: String? = nil
-    ) async throws(Lithic.Failure) -> LithicContracts2.V1.BookTransfers.Reply.List {
-        try await self.contract.v1.bookTransfers.list(
-            LithicContracts2.V1.BookTransfers.Request.ListQuery(
+    ) async throws(Lithic.Failure) -> Lithic.ExternalPaymentsResponse {
+        try await self.contract.v1.externalPayments.list(
+            LithicContracts3.V1.ExternalPayments.Request.ListQuery(
                 category: category,
                 financialAccountToken: financialAccountToken,
                 businessAccountToken: businessAccountToken,
-                accountToken: accountToken,
                 result: result,
                 status: status,
                 begin: begin,
@@ -47,31 +44,27 @@ extension Lithic.Path.V1.BookTransfers {
     }
 
     public func create(
+        category: LithicContracts3.V1.ExternalPayments.Request.Create.Category,
+        financialAccountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
         amount: Int64,
-        category: LithicContracts2.V1.BookTransfers.Request.Create.Category,
-        fromFinancialAccountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-        subtype: String,
-        toFinancialAccountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-        type: LithicContracts2.V1.BookTransfers.Request.Create.TypeValue,
+        effectiveDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>,
+        paymentType: LithicContracts3.V1.ExternalPayments.Request.Create.PaymentType,
         memo: String? = nil,
+        userDefinedId: String? = nil,
         token: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        externalId: String? = nil,
-        onClosedAccount: LithicContracts2.V1.BookTransfers.Request.Create.OnClosedAccount? = nil,
-        holdToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
-    ) async throws(Lithic.Failure) -> Lithic.BookTransferTransaction {
-        try await self.contract.v1.bookTransfers.create(
-            LithicContracts2.V1.BookTransfers.Request.Create(
-                amount: amount,
+        progressTo: LithicContracts3.V1.ExternalPayments.Request.Create.ProgressTo? = nil
+    ) async throws(Lithic.Failure) -> Lithic.ExternalPaymentResponse {
+        try await self.contract.v1.externalPayments.create(
+            LithicContracts3.V1.ExternalPayments.Request.Create(
                 category: category,
-                fromFinancialAccountToken: fromFinancialAccountToken,
-                subtype: subtype,
-                toFinancialAccountToken: toFinancialAccountToken,
-                type: type,
+                financialAccountToken: financialAccountToken,
+                amount: amount,
+                effectiveDate: effectiveDate,
+                paymentType: paymentType,
                 memo: memo,
+                userDefinedId: userDefinedId,
                 token: token,
-                externalId: externalId,
-                onClosedAccount: onClosedAccount,
-                holdToken: holdToken
+                progressTo: progressTo
             )
         )
     }

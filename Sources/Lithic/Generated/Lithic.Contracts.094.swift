@@ -1,28 +1,20 @@
 public import Coder
 public import IETF_RFC_9562
-public import Lithic_Contracts_2
+import Lithic_Contracts_2
 public import Lithic_Types
+public import Lithic_Types_1
 
 extension Lithic.Path.V1.TransactionMonitoring.Case {
-    public struct Transactions: Sendable {
+    public struct Cards: Sendable {
         package let contract: LithicContracts.API
         package let caseToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension Lithic.Path.V1.TransactionMonitoring.Case {
-    public var transactions: Lithic.Path.V1.TransactionMonitoring.Case.Transactions { .init(contract: contract, caseToken: caseToken) }
+    public var cards: Lithic.Path.V1.TransactionMonitoring.Case.Cards { .init(contract: contract, caseToken: caseToken) }
 }
 
-extension Lithic.Path.V1.TransactionMonitoring.Case.Transactions {
-    public func list(
-        startingAfter: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        endingBefore: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        pageSize: Int64? = nil
-    ) async throws(Lithic.Failure) -> LithicContracts2.V1.TransactionMonitoring.CasesValue.Transactions.Reply.List {
-        try await self.contract.v1.transactionMonitoring.casesValue.transactions.list(
-            caseToken: self.caseToken,
-            LithicContracts2.V1.TransactionMonitoring.CasesValue.Transactions.Request.ListQuery(startingAfter: startingAfter, endingBefore: endingBefore, pageSize: pageSize)
-        )
-    }
+extension Lithic.Path.V1.TransactionMonitoring.Case.Cards {
+    public func list() async throws(Lithic.Failure) -> [Lithic.CaseCard] { try await self.contract.v1.transactionMonitoring.casesValue.cards.list(caseToken: self.caseToken) }
 }

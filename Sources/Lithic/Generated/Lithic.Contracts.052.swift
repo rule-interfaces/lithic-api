@@ -1,24 +1,20 @@
 public import Coder
 public import IETF_RFC_3339
-public import Lithic_Contracts_2
+import Lithic_Contracts_2
 public import Lithic_Types
+public import Lithic_Types_2
 
 extension Lithic.Path.V1.Reports.Settlement {
-    public struct DetailsStep: Sendable {
+    public struct SummaryStep: Sendable {
         package let contract: LithicContracts.API
         package let reportDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>
     }
 }
 
 extension Lithic.Path.V1.Reports.Settlement {
-    public func details(_ reportDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>) -> Lithic.Path.V1.Reports.Settlement.DetailsStep { .init(contract: contract, reportDate: reportDate) }
+    public func summary(_ reportDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>) -> Lithic.Path.V1.Reports.Settlement.SummaryStep { .init(contract: contract, reportDate: reportDate) }
 }
 
-extension Lithic.Path.V1.Reports.Settlement.DetailsStep {
-    public func list(endingBefore: String? = nil, pageSize: Int64? = nil, startingAfter: String? = nil) async throws(Lithic.Failure) -> LithicContracts2.V1.Reports.Settlement.Details.Reply.List {
-        try await self.contract.v1.reports.settlement.details.list(
-            reportDate: self.reportDate,
-            LithicContracts2.V1.Reports.Settlement.Details.Request.ListQuery(endingBefore: endingBefore, pageSize: pageSize, startingAfter: startingAfter)
-        )
-    }
+extension Lithic.Path.V1.Reports.Settlement.SummaryStep {
+    public func get() async throws(Lithic.Failure) -> Lithic.SettlementReport { try await self.contract.v1.reports.settlement.summary.get(reportDate: self.reportDate) }
 }

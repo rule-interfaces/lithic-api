@@ -6,7 +6,7 @@ public import JSON_Macros
 public import Lithic_Types_1
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct EntityResponse: Hashable, Sendable, JSON.Coded {
         public var accountHolderToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var token: Coder::Coder.Text<IETF.RFC.`9562`.UUID>

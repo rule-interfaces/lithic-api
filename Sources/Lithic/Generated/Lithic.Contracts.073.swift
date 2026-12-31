@@ -1,31 +1,21 @@
 public import Lithic_Contracts_2
-public import Lithic_Types
-public import Lithic_Types_1
 
-extension Lithic.Path.V1.Simulate.AccountHolders {
-    public struct EnrollmentDocumentReview: Sendable {
+extension Lithic.Path.V1.Simulate {
+    public struct EventSubscription: Sendable {
         package let contract: LithicContracts.API
+        package let eventSubscriptionToken: String
     }
 }
 
-extension Lithic.Path.V1.Simulate.AccountHolders {
-    public var enrollmentDocumentReview: Lithic.Path.V1.Simulate.AccountHolders.EnrollmentDocumentReview { .init(contract: contract) }
+extension Lithic.Path.V1.Simulate {
+    public func eventSubscription(_ eventSubscriptionToken: String) -> Lithic.Path.V1.Simulate.EventSubscription { .init(contract: contract, eventSubscriptionToken: eventSubscriptionToken) }
 }
 
-extension Lithic.Path.V1.Simulate.AccountHolders.EnrollmentDocumentReview {
-    public func create(
-        documentUploadToken: String,
-        status: LithicContracts2.V1.Simulate.AccountHolders.EnrollmentDocumentReview.Request.Create.Status,
-        statusReason: LithicContracts2.V1.Simulate.AccountHolders.EnrollmentDocumentReview.Request.Create.StatusReason? = nil,
-        acceptedEntityStatusReasons: [String]? = nil
-    ) async throws(Lithic.Failure) -> Lithic.Document {
-        try await self.contract.v1.simulate.accountHolders.enrollmentDocumentReview.create(
-            LithicContracts2.V1.Simulate.AccountHolders.EnrollmentDocumentReview.Request.Create(
-                documentUploadToken: documentUploadToken,
-                status: status,
-                statusReason: statusReason,
-                acceptedEntityStatusReasons: acceptedEntityStatusReasons
-            )
+extension Lithic.Path.V1.Simulate.EventSubscription {
+    public func sendExample(eventType: LithicContracts2.V1.Simulate.EventSubscriptions.Request.SendExample.EventType? = nil) async throws(Lithic.Failure) {
+        try await self.contract.v1.simulate.eventSubscriptions.sendExample(
+            eventSubscriptionToken: self.eventSubscriptionToken,
+            LithicContracts2.V1.Simulate.EventSubscriptions.Request.SendExample(eventType: eventType)
         )
     }
 }

@@ -1,33 +1,47 @@
 public import Coder
+public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Lithic_Contracts_2
-public import Lithic_Types
-public import Lithic_Types_1
+public import Lithic_Types_2
 
 extension Lithic.Path.V1.TransactionMonitoring {
-    public struct Queues: Sendable {
+    public struct Case: Sendable {
         package let contract: LithicContracts.API
+        package let caseToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension Lithic.Path.V1.TransactionMonitoring {
-    public var queues: Lithic.Path.V1.TransactionMonitoring.Queues { .init(contract: contract) }
+    public func `case`(_ caseToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.TransactionMonitoring.Case { .init(contract: contract, caseToken: caseToken) }
 }
 
-extension Lithic.Path.V1.TransactionMonitoring.Queues {
-    public func list(
-        startingAfter: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        endingBefore: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        pageSize: Int64? = nil
-    ) async throws(Lithic.Failure) -> LithicContracts2.V1.TransactionMonitoring.Queues.Reply.List {
-        try await self.contract.v1.transactionMonitoring.queues.list(
-            LithicContracts2.V1.TransactionMonitoring.Queues.Request.ListQuery(startingAfter: startingAfter, endingBefore: endingBefore, pageSize: pageSize)
-        )
-    }
+extension Lithic.Path.V1.TransactionMonitoring.Case {
+    public func get() async throws(Lithic.Failure) -> Lithic.MonitoringCase { try await self.contract.v1.transactionMonitoring.casesValue.get(caseToken: self.caseToken) }
 
-    public func create(name: String, description: String? = nil, allowedResolutions: [String]? = nil) async throws(Lithic.Failure) -> Lithic.Queue {
-        try await self.contract.v1.transactionMonitoring.queues.create(
-            LithicContracts2.V1.TransactionMonitoring.Queues.Request.Create(name: name, description: description, allowedResolutions: allowedResolutions)
+    public func update(
+        status: LithicContracts2.V1.TransactionMonitoring.CasesValue.Request.Update.Status? = nil,
+        title: String? = nil,
+        assignee: String? = nil,
+        resolution: String? = nil,
+        resolutionNotes: String? = nil,
+        tags: [String: String]? = nil,
+        priority: LithicContracts2.V1.TransactionMonitoring.CasesValue.Request.Update.Priority? = nil,
+        slaDeadline: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        actorToken: String? = nil
+    ) async throws(Lithic.Failure) -> Lithic.MonitoringCase {
+        try await self.contract.v1.transactionMonitoring.casesValue.update(
+            caseToken: self.caseToken,
+            LithicContracts2.V1.TransactionMonitoring.CasesValue.Request.Update(
+                status: status,
+                title: title,
+                assignee: assignee,
+                resolution: resolution,
+                resolutionNotes: resolutionNotes,
+                tags: tags,
+                priority: priority,
+                slaDeadline: slaDeadline,
+                actorToken: actorToken
+            )
         )
     }
 }

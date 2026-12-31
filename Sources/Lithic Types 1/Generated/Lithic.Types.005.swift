@@ -6,7 +6,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct SignalsResponse: Hashable, Sendable, JSON.Coded {
         public var avgTransactionAmount: Double?
         public var stdevTransactionAmount: Double?

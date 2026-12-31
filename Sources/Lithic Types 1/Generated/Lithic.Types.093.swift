@@ -5,7 +5,7 @@ import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct RuleResult: Hashable, Sendable, JSON.Coded {
         public var result: Lithic.RuleResult.Result
         public var authRuleToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?

@@ -209,7 +209,7 @@ extension Lithic.AuthRule {
 }
 
 extension Lithic.AuthRule {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct DraftVersion: Hashable, Sendable, JSON.Coded {
         public var parameters: Lithic.AuthRuleParameters
         public var version: Int64

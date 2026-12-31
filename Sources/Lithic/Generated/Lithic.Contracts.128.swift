@@ -1,36 +1,27 @@
 public import Coder
-public import IETF_RFC_3339
 public import IETF_RFC_9562
-public import Lithic_Contracts_1
+import Lithic_Contracts_1
 public import Lithic_Types
 public import Lithic_Types_1
 
 extension Lithic.Path.V1.Dispute {
-    public struct Evidences: Sendable {
+    public struct Evidence: Sendable {
         package let contract: LithicContracts.API
         package let disputeToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let evidenceToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension Lithic.Path.V1.Dispute {
-    public var evidences: Lithic.Path.V1.Dispute.Evidences { .init(contract: contract, disputeToken: disputeToken) }
+    public func evidence(_ evidenceToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.Dispute.Evidence {
+        .init(contract: contract, disputeToken: disputeToken, evidenceToken: evidenceToken)
+    }
 }
 
-extension Lithic.Path.V1.Dispute.Evidences {
-    public func list(
-        begin: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        endingBefore: String? = nil,
-        pageSize: Int64? = nil,
-        startingAfter: String? = nil
-    ) async throws(Lithic.Failure) -> LithicContracts1.V1.Disputes.Evidences.Reply.List {
-        try await self.contract.v1.disputes.evidences.list(
-            disputeToken: self.disputeToken,
-            LithicContracts1.V1.Disputes.Evidences.Request.ListQuery(begin: begin, end: end, endingBefore: endingBefore, pageSize: pageSize, startingAfter: startingAfter)
-        )
-    }
+extension Lithic.Path.V1.Dispute.Evidence {
+    public func get() async throws(Lithic.Failure) -> Lithic.DisputeEvidence { try await self.contract.v1.disputes.evidences.get(disputeToken: self.disputeToken, evidenceToken: self.evidenceToken) }
 
-    public func create(filename: String? = nil) async throws(Lithic.Failure) -> Lithic.DisputeEvidence {
-        try await self.contract.v1.disputes.evidences.create(disputeToken: self.disputeToken, LithicContracts1.V1.Disputes.Evidences.Request.Create(filename: filename))
+    public func delete() async throws(Lithic.Failure) -> Lithic.DisputeEvidence {
+        try await self.contract.v1.disputes.evidences.delete(disputeToken: self.disputeToken, evidenceToken: self.evidenceToken)
     }
 }

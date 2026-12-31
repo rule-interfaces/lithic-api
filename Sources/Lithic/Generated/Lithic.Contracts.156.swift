@@ -5,21 +5,21 @@ public import Lithic_Types
 public import Lithic_Types_2
 
 extension Lithic.Path.V1.FinancialAccount {
-    public struct FinancialTransaction: Sendable {
+    public struct Statement: Sendable {
         package let contract: LithicContracts.API
         package let financialAccountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        package let financialTransactionToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let statementToken: String
     }
 }
 
 extension Lithic.Path.V1.FinancialAccount {
-    public func financialTransaction(_ financialTransactionToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.FinancialAccount.FinancialTransaction {
-        .init(contract: contract, financialAccountToken: financialAccountToken, financialTransactionToken: financialTransactionToken)
+    public func statement(_ statementToken: String) -> Lithic.Path.V1.FinancialAccount.Statement {
+        .init(contract: contract, financialAccountToken: financialAccountToken, statementToken: statementToken)
     }
 }
 
-extension Lithic.Path.V1.FinancialAccount.FinancialTransaction {
-    public func get() async throws(Lithic.Failure) -> Lithic.FinancialAccountTransaction {
-        try await self.contract.v1.financialAccounts.financialTransactions.get(financialAccountToken: self.financialAccountToken, financialTransactionToken: self.financialTransactionToken)
+extension Lithic.Path.V1.FinancialAccount.Statement {
+    public func get() async throws(Lithic.Failure) -> Lithic.StatementResponse {
+        try await self.contract.v1.financialAccounts.statements.get(financialAccountToken: self.financialAccountToken, statementToken: self.statementToken)
     }
 }

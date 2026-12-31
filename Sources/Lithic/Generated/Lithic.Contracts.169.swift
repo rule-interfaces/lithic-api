@@ -1,28 +1,54 @@
 public import Coder
+public import IETF_RFC_3339
 public import IETF_RFC_9562
-import Lithic_Contracts_2
-public import Lithic_Types
+public import Lithic_Contracts_3
 public import Lithic_Types_2
 
 extension Lithic.Path.V1 {
-    public struct BookTransfer: Sendable {
+    public struct ExternalPayment: Sendable {
         package let contract: LithicContracts.API
-        package let bookTransferToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let externalPaymentToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension Lithic.Path.V1 {
-    public func bookTransfer(_ bookTransferToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.BookTransfer { .init(contract: contract, bookTransferToken: bookTransferToken) }
+    public func externalPayment(_ externalPaymentToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.ExternalPayment {
+        .init(contract: contract, externalPaymentToken: externalPaymentToken)
+    }
 }
 
-extension Lithic.Path.V1.BookTransfer {
-    public func get() async throws(Lithic.Failure) -> Lithic.BookTransferTransaction { try await self.contract.v1.bookTransfers.get(bookTransferToken: self.bookTransferToken) }
+extension Lithic.Path.V1.ExternalPayment {
+    public func get() async throws(Lithic.Failure) -> Lithic.ExternalPaymentResponse { try await self.contract.v1.externalPayments.get(externalPaymentToken: self.externalPaymentToken) }
 
-    public func retry(retryToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Lithic.Failure) -> Lithic.BookTransferTransaction {
-        try await self.contract.v1.bookTransfers.retry(bookTransferToken: self.bookTransferToken, LithicContracts2.V1.BookTransfers.Request.Retry(retryToken: retryToken))
+    public func settle(
+        effectiveDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>,
+        memo: String? = nil,
+        progressTo: LithicContracts3.V1.ExternalPayments.Request.Settle.ProgressTo? = nil
+    ) async throws(Lithic.Failure) -> Lithic.ExternalPaymentResponse {
+        try await self.contract.v1.externalPayments.settle(
+            externalPaymentToken: self.externalPaymentToken,
+            LithicContracts3.V1.ExternalPayments.Request.Settle(effectiveDate: effectiveDate, memo: memo, progressTo: progressTo)
+        )
     }
 
-    public func reverse(memo: String? = nil) async throws(Lithic.Failure) -> Lithic.BookTransferTransaction {
-        try await self.contract.v1.bookTransfers.reverse(bookTransferToken: self.bookTransferToken, LithicContracts2.V1.BookTransfers.Request.Reverse(memo: memo))
+    public func release(effectiveDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>, memo: String? = nil) async throws(Lithic.Failure) -> Lithic.ExternalPaymentResponse {
+        try await self.contract.v1.externalPayments.release(
+            externalPaymentToken: self.externalPaymentToken,
+            LithicContracts3.V1.ExternalPayments.Request.Release(effectiveDate: effectiveDate, memo: memo)
+        )
+    }
+
+    public func cancel(effectiveDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>, memo: String? = nil) async throws(Lithic.Failure) -> Lithic.ExternalPaymentResponse {
+        try await self.contract.v1.externalPayments.cancel(
+            externalPaymentToken: self.externalPaymentToken,
+            LithicContracts3.V1.ExternalPayments.Request.Cancel(effectiveDate: effectiveDate, memo: memo)
+        )
+    }
+
+    public func reverse(effectiveDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>, memo: String? = nil) async throws(Lithic.Failure) -> Lithic.ExternalPaymentResponse {
+        try await self.contract.v1.externalPayments.reverse(
+            externalPaymentToken: self.externalPaymentToken,
+            LithicContracts3.V1.ExternalPayments.Request.Reverse(effectiveDate: effectiveDate, memo: memo)
+        )
     }
 }

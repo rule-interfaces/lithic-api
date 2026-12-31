@@ -1,11 +1,11 @@
 public import Lithic_Types
 
-extension Lithic.Path.V1 {
-    public struct ThreeDsDecisioning: Sendable {
+extension Lithic.Path.V1.ThreeDsDecisioning {
+    public struct Simulate: Sendable {
         package let contract: LithicContracts.API
     }
 }
 
-extension Lithic.Path.V1 {
-    public var threeDsDecisioning: Lithic.Path.V1.ThreeDsDecisioning { .init(contract: contract) }
+extension Lithic.Path.V1.ThreeDsDecisioning {
+    public var simulate: Lithic.Path.V1.ThreeDsDecisioning.Simulate { .init(contract: contract) }
 }

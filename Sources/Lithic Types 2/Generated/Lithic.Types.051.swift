@@ -8,7 +8,7 @@ public import JSON_Macros
 public import Lithic_Types_1
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct MonitoringCase: Hashable, Sendable, JSON.Coded {
         public var token: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var status: Lithic.MonitoringCase.Status

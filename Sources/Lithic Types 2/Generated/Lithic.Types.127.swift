@@ -3,7 +3,7 @@ public import JSON_Macros
 public import Lithic_Types_1
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct WorkflowEventData: Hashable, Sendable, JSON.Coded {
         public let stage: Lithic.WorkflowEventData.Stage
         public var action: Lithic.WorkflowEventData.Action

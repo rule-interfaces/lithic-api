@@ -1,39 +1,23 @@
+public import Coder
+public import IETF_RFC_9562
 public import Lithic_Contracts_2
-public import Lithic_Types
-public import Lithic_Types_2
 
 extension Lithic.Path.V1.Simulate {
-    public struct Tokenizations: Sendable {
+    public struct Void: Sendable {
         package let contract: LithicContracts.API
     }
 }
 
 extension Lithic.Path.V1.Simulate {
-    public var tokenizations: Lithic.Path.V1.Simulate.Tokenizations { .init(contract: contract) }
+    public var void: Lithic.Path.V1.Simulate.Void { .init(contract: contract) }
 }
 
-extension Lithic.Path.V1.Simulate.Tokenizations {
+extension Lithic.Path.V1.Simulate.Void {
     public func create(
-        cvv: String,
-        expirationDate: String,
-        pan: String,
-        tokenizationSource: LithicContracts2.V1.Simulate.Tokenizations.Request.Create.TokenizationSource,
-        accountScore: Int64? = nil,
-        deviceScore: Int64? = nil,
-        entity: String? = nil,
-        walletRecommendedDecision: LithicContracts2.V1.Simulate.Tokenizations.Request.Create.WalletRecommendedDecision? = nil
-    ) async throws(Lithic.Failure) -> Lithic.Tokenization {
-        try await self.contract.v1.simulate.tokenizations.create(
-            LithicContracts2.V1.Simulate.Tokenizations.Request.Create(
-                cvv: cvv,
-                expirationDate: expirationDate,
-                pan: pan,
-                tokenizationSource: tokenizationSource,
-                accountScore: accountScore,
-                deviceScore: deviceScore,
-                entity: entity,
-                walletRecommendedDecision: walletRecommendedDecision
-            )
-        )
+        token: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        amount: Int64? = nil,
+        type: LithicContracts2.V1.Simulate.Void.Request.Create.TypeValue? = nil
+    ) async throws(Lithic.Failure) -> LithicContracts2.V1.Simulate.Void.Reply.Create {
+        try await self.contract.v1.simulate.void.create(LithicContracts2.V1.Simulate.Void.Request.Create(token: token, amount: amount, type: type))
     }
 }

@@ -5,19 +5,21 @@ public import Lithic_Types
 public import Lithic_Types_2
 
 extension Lithic.Path.V1.FinancialAccount {
-    public struct LoanTape: Sendable {
+    public struct InstallmentPlan: Sendable {
         package let contract: LithicContracts.API
         package let financialAccountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        package let loanTapeToken: String
+        package let installmentPlanToken: String
     }
 }
 
 extension Lithic.Path.V1.FinancialAccount {
-    public func loanTape(_ loanTapeToken: String) -> Lithic.Path.V1.FinancialAccount.LoanTape { .init(contract: contract, financialAccountToken: financialAccountToken, loanTapeToken: loanTapeToken) }
+    public func installmentPlan(_ installmentPlanToken: String) -> Lithic.Path.V1.FinancialAccount.InstallmentPlan {
+        .init(contract: contract, financialAccountToken: financialAccountToken, installmentPlanToken: installmentPlanToken)
+    }
 }
 
-extension Lithic.Path.V1.FinancialAccount.LoanTape {
-    public func get() async throws(Lithic.Failure) -> Lithic.LoanTapeResponse {
-        try await self.contract.v1.financialAccounts.loanTapes.get(financialAccountToken: self.financialAccountToken, loanTapeToken: self.loanTapeToken)
+extension Lithic.Path.V1.FinancialAccount.InstallmentPlan {
+    public func get() async throws(Lithic.Failure) -> Lithic.InstallmentPlanResponse {
+        try await self.contract.v1.financialAccounts.installmentPlans.get(financialAccountToken: self.financialAccountToken, installmentPlanToken: self.installmentPlanToken)
     }
 }

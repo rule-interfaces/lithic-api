@@ -1,44 +1,25 @@
 public import Coder
 public import IETF_RFC_9562
-public import Lithic_Contracts_1
+import Lithic_Contracts_1
 public import Lithic_Types
 public import Lithic_Types_1
-public import Lithic_Types_2
 
 extension Lithic.Path.V1.AccountHolder {
-    public struct Entities: Sendable {
+    public struct Document: Sendable {
         package let contract: LithicContracts.API
         package let accountHolderToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let documentToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension Lithic.Path.V1.AccountHolder {
-    public var entities: Lithic.Path.V1.AccountHolder.Entities { .init(contract: contract, accountHolderToken: accountHolderToken) }
+    public func document(_ documentToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.AccountHolder.Document {
+        .init(contract: contract, accountHolderToken: accountHolderToken, documentToken: documentToken)
+    }
 }
 
-extension Lithic.Path.V1.AccountHolder.Entities {
-    public func create(
-        address: Lithic.EntityAddress,
-        dob: String,
-        email: String,
-        firstName: String,
-        lastName: String,
-        phoneNumber: String,
-        governmentId: String,
-        type: LithicContracts1.V1.AccountHolders.Entities.Request.Create.TypeValue
-    ) async throws(Lithic.Failure) -> Lithic.CreateEntityResponse {
-        try await self.contract.v1.accountHolders.entities.create(
-            accountHolderToken: self.accountHolderToken,
-            LithicContracts1.V1.AccountHolders.Entities.Request.Create(
-                address: address,
-                dob: dob,
-                email: email,
-                firstName: firstName,
-                lastName: lastName,
-                phoneNumber: phoneNumber,
-                governmentId: governmentId,
-                type: type
-            )
-        )
+extension Lithic.Path.V1.AccountHolder.Document {
+    public func get() async throws(Lithic.Failure) -> Lithic.Document {
+        try await self.contract.v1.accountHolders.documents.get(accountHolderToken: self.accountHolderToken, documentToken: self.documentToken)
     }
 }

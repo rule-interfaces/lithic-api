@@ -4,24 +4,20 @@ import Lithic_Contracts_2
 public import Lithic_Types
 public import Lithic_Types_2
 
-extension Lithic.Path.V1.FinancialAccount.Statement {
-    public struct LineItems: Sendable {
+extension Lithic.Path.V1.FinancialAccount {
+    public struct LoanTape: Sendable {
         package let contract: LithicContracts.API
         package let financialAccountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        package let statementToken: String
+        package let loanTapeToken: String
     }
 }
 
-extension Lithic.Path.V1.FinancialAccount.Statement {
-    public var lineItems: Lithic.Path.V1.FinancialAccount.Statement.LineItems { .init(contract: contract, financialAccountToken: financialAccountToken, statementToken: statementToken) }
+extension Lithic.Path.V1.FinancialAccount {
+    public func loanTape(_ loanTapeToken: String) -> Lithic.Path.V1.FinancialAccount.LoanTape { .init(contract: contract, financialAccountToken: financialAccountToken, loanTapeToken: loanTapeToken) }
 }
 
-extension Lithic.Path.V1.FinancialAccount.Statement.LineItems {
-    public func list(endingBefore: String? = nil, pageSize: Int64? = nil, startingAfter: String? = nil) async throws(Lithic.Failure) -> Lithic.StatementLineItemsResponse {
-        try await self.contract.v1.financialAccounts.statements.lineItems.list(
-            financialAccountToken: self.financialAccountToken,
-            statementToken: self.statementToken,
-            LithicContracts2.V1.FinancialAccounts.Statements.LineItems.Request.ListQuery(endingBefore: endingBefore, pageSize: pageSize, startingAfter: startingAfter)
-        )
+extension Lithic.Path.V1.FinancialAccount.LoanTape {
+    public func get() async throws(Lithic.Failure) -> Lithic.LoanTapeResponse {
+        try await self.contract.v1.financialAccounts.loanTapes.get(financialAccountToken: self.financialAccountToken, loanTapeToken: self.loanTapeToken)
     }
 }

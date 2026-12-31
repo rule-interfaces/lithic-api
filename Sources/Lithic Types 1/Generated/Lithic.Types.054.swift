@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct OpenToBuySummary: Hashable, Sendable, JSON.Coded {
         public var security: Int64
         public var totalOutstandingSpend: Int64

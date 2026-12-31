@@ -5,7 +5,7 @@ import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct DisputeTransactionSeries: Hashable, Sendable, JSON.Coded {
         public let type: Lithic.DisputeTransactionSeries.TypeValue
         public var relatedTransactionToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>

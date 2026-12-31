@@ -232,7 +232,7 @@ extension LithicContracts1.V1.Cards.Request {
 }
 
 extension LithicContracts1.V1.Cards.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -325,7 +325,7 @@ extension LithicContracts1.V1.Cards.Request {
         public var spendLimit: Int64?
         public var spendLimitDuration: LithicContracts1.V1.Cards.Request.Update.SpendLimitDuration?
         public var state: LithicContracts1.V1.Cards.Request.Update.State?
-        public var tags: [String: String]?
+        public var tags: [String: String?]?
         public var substatus: LithicContracts1.V1.Cards.Request.Update.Substatus?
         public var comment: String?
 
@@ -338,7 +338,7 @@ extension LithicContracts1.V1.Cards.Request {
             spendLimit: Int64? = nil,
             spendLimitDuration: LithicContracts1.V1.Cards.Request.Update.SpendLimitDuration? = nil,
             state: LithicContracts1.V1.Cards.Request.Update.State? = nil,
-            tags: [String: String]? = nil,
+            tags: [String: String?]? = nil,
             substatus: LithicContracts1.V1.Cards.Request.Update.Substatus? = nil,
             comment: String? = nil
         ) {

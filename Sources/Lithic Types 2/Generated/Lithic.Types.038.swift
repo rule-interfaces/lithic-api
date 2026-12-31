@@ -8,7 +8,7 @@ public import JSON_Macros
 public import Lithic_Types_1
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct InstallmentPlanResponse: Hashable, Sendable, JSON.Coded {
         public var token: String
         public var financialAccountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>

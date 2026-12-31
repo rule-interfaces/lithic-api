@@ -3,7 +3,7 @@ public import JSON_Macros
 public import Lithic_Types_1
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PaymentAllocation: Hashable, Sendable, JSON.Coded {
         public var interest: Int64
         public var principal: Int64

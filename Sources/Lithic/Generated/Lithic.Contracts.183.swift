@@ -2,21 +2,34 @@ public import Coder
 public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Lithic_Types
-public import Lithic_Types_2
 
 extension Lithic.Path.V2.AuthRule {
-    public struct Report: Sendable {
+    public struct Backtests: Sendable {
         package let contract: LithicContracts.API
         package let authRuleToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension Lithic.Path.V2.AuthRule {
-    public var report: Lithic.Path.V2.AuthRule.Report { .init(contract: contract, authRuleToken: authRuleToken) }
+    public var backtests: Lithic.Path.V2.AuthRule.Backtests { .init(contract: contract, authRuleToken: authRuleToken) }
 }
 
-extension Lithic.Path.V2.AuthRule.Report {
-    public func get(begin: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>, end: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>) async throws(Lithic.Failure) -> Lithic.PerformanceReportV2 {
-        try await self.contract.v2.authRules.report.get(authRuleToken: self.authRuleToken, LithicContracts.API.V2.AuthRules.Report.Request.GetQuery(begin: begin, end: end))
+extension Lithic.Path.V2.AuthRule.Backtests {
+    public func list(
+        endingBefore: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        pageSize: Int64? = nil,
+        startingAfter: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
+    ) async throws(Lithic.Failure) -> LithicContracts.API.V2.AuthRules.Backtests.Reply.List {
+        try await self.contract.v2.authRules.backtests.list(
+            authRuleToken: self.authRuleToken,
+            LithicContracts.API.V2.AuthRules.Backtests.Request.ListQuery(endingBefore: endingBefore, pageSize: pageSize, startingAfter: startingAfter)
+        )
+    }
+
+    public func create(
+        start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) async throws(Lithic.Failure) -> LithicContracts.API.V2.AuthRules.Backtests.Reply.Create {
+        try await self.contract.v2.authRules.backtests.create(authRuleToken: self.authRuleToken, LithicContracts.API.V2.AuthRules.Backtests.Request.Create(start: start, end: end))
     }
 }

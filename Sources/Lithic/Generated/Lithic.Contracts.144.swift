@@ -1,35 +1,43 @@
 public import Coder
-public import IETF_RFC_3339
-import Lithic_Contracts_1
-public import Lithic_Types
+public import IETF_RFC_9562
+public import Lithic_Contracts_2
 public import Lithic_Types_2
 
-extension Lithic.Path.V1.CreditProduct {
-    public struct PrimeRates: Sendable {
+extension Lithic.Path.V1 {
+    public struct FinancialAccount: Sendable {
         package let contract: LithicContracts.API
-        package let creditProductToken: String
+        package let financialAccountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Lithic.Path.V1.CreditProduct {
-    public var primeRates: Lithic.Path.V1.CreditProduct.PrimeRates { .init(contract: contract, creditProductToken: creditProductToken) }
+extension Lithic.Path.V1 {
+    public func financialAccount(_ financialAccountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.FinancialAccount {
+        .init(contract: contract, financialAccountToken: financialAccountToken)
+    }
 }
 
-extension Lithic.Path.V1.CreditProduct.PrimeRates {
-    public func list(
-        startingAfter: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>? = nil,
-        endingBefore: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>? = nil
-    ) async throws(Lithic.Failure) -> Lithic.PrimeRatesResponse {
-        try await self.contract.v1.creditProducts.primeRates.list(
-            creditProductToken: self.creditProductToken,
-            LithicContracts1.V1.CreditProducts.PrimeRates.Request.ListQuery(startingAfter: startingAfter, endingBefore: endingBefore)
+extension Lithic.Path.V1.FinancialAccount {
+    public func get() async throws(Lithic.Failure) -> Lithic.FinancialAccountResponse { try await self.contract.v1.financialAccounts.get(financialAccountToken: self.financialAccountToken) }
+
+    public func update(nickname: String? = nil) async throws(Lithic.Failure) -> Lithic.FinancialAccountResponse {
+        try await self.contract.v1.financialAccounts.update(financialAccountToken: self.financialAccountToken, LithicContracts2.V1.FinancialAccounts.Request.Update(nickname: nickname))
+    }
+
+    public func registerAccountNumber(accountNumber: String) async throws(Lithic.Failure) {
+        try await self.contract.v1.financialAccounts.registerAccountNumber(
+            financialAccountToken: self.financialAccountToken,
+            LithicContracts2.V1.FinancialAccounts.Request.RegisterAccountNumber(accountNumber: accountNumber)
         )
     }
 
-    public func create(effectiveDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>, rate: String) async throws(Lithic.Failure) {
-        try await self.contract.v1.creditProducts.primeRates.create(
-            creditProductToken: self.creditProductToken,
-            LithicContracts1.V1.CreditProducts.PrimeRates.Request.Create(effectiveDate: effectiveDate, rate: rate)
+    public func updateStatus(
+        status: LithicContracts2.V1.FinancialAccounts.Request.UpdateStatus.Status,
+        substatus: LithicContracts2.V1.FinancialAccounts.Request.UpdateStatus.Substatus? = nil,
+        userDefinedStatus: String? = nil
+    ) async throws(Lithic.Failure) -> Lithic.FinancialAccountResponse {
+        try await self.contract.v1.financialAccounts.updateStatus(
+            financialAccountToken: self.financialAccountToken,
+            LithicContracts2.V1.FinancialAccounts.Request.UpdateStatus(status: status, substatus: substatus, userDefinedStatus: userDefinedStatus)
         )
     }
 }

@@ -1,23 +1,22 @@
-public import JSON
+public import Coder
+public import IETF_RFC_9562
 import Lithic_Contracts_1
 public import Lithic_Types
+public import Lithic_Types_1
 
-extension Lithic.Path.V1.Event {
-    public struct EventSubscription: Sendable {
+extension Lithic.Path.V1 {
+    public struct BlockchainRecipient: Sendable {
         package let contract: LithicContracts.API
-        package let eventToken: String
-        package let eventSubscriptionToken: String
+        package let blockchainRecipientToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Lithic.Path.V1.Event {
-    public func eventSubscription(_ eventSubscriptionToken: String) -> Lithic.Path.V1.Event.EventSubscription {
-        .init(contract: contract, eventToken: eventToken, eventSubscriptionToken: eventSubscriptionToken)
+extension Lithic.Path.V1 {
+    public func blockchainRecipient(_ blockchainRecipientToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.BlockchainRecipient {
+        .init(contract: contract, blockchainRecipientToken: blockchainRecipientToken)
     }
 }
 
-extension Lithic.Path.V1.Event.EventSubscription {
-    public func resend(_ request: JSON) async throws(Lithic.Failure) {
-        try await self.contract.v1.events.eventSubscriptions.resend(eventToken: self.eventToken, eventSubscriptionToken: self.eventSubscriptionToken, request)
-    }
+extension Lithic.Path.V1.BlockchainRecipient {
+    public func get() async throws(Lithic.Failure) -> Lithic.BlockchainRecipient { try await self.contract.v1.blockchainRecipients.get(blockchainRecipientToken: self.blockchainRecipientToken) }
 }

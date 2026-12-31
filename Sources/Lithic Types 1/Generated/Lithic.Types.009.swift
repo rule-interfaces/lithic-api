@@ -7,7 +7,7 @@ import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct FinancialAccountBalance: Hashable, Sendable, JSON.Coded {
         public var availableAmount: Int64
         public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>

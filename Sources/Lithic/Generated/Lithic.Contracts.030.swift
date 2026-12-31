@@ -1,11 +1,11 @@
 public import Lithic_Types
 
-extension Lithic.Path.V1 {
-    public struct Fraud: Sendable {
+extension Lithic.Path.V1.Fraud {
+    public struct Transactions: Sendable {
         package let contract: LithicContracts.API
     }
 }
 
-extension Lithic.Path.V1 {
-    public var fraud: Lithic.Path.V1.Fraud { .init(contract: contract) }
+extension Lithic.Path.V1.Fraud {
+    public var transactions: Lithic.Path.V1.Fraud.Transactions { .init(contract: contract) }
 }

@@ -1,21 +1,24 @@
 public import Coder
 public import IETF_RFC_9562
-public import Lithic_Contracts_1
+import Lithic_Contracts_1
 public import Lithic_Types
+public import Lithic_Types_1
 
 extension Lithic.Path.V1 {
-    public struct CardAuthorization: Sendable {
+    public struct CardBulkOrder: Sendable {
         package let contract: LithicContracts.API
-        package let eventToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let bulkOrderToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension Lithic.Path.V1 {
-    public func cardAuthorization(_ eventToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.CardAuthorization { .init(contract: contract, eventToken: eventToken) }
+    public func cardBulkOrder(_ bulkOrderToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.CardBulkOrder { .init(contract: contract, bulkOrderToken: bulkOrderToken) }
 }
 
-extension Lithic.Path.V1.CardAuthorization {
-    public func challengeResponse(response: LithicContracts1.V1.CardAuthorizations.Request.ChallengeResponse.Response) async throws(Lithic.Failure) {
-        try await self.contract.v1.cardAuthorizations.challengeResponse(eventToken: self.eventToken, LithicContracts1.V1.CardAuthorizations.Request.ChallengeResponse(response: response))
+extension Lithic.Path.V1.CardBulkOrder {
+    public func get() async throws(Lithic.Failure) -> Lithic.BulkOrderResponse { try await self.contract.v1.cardBulkOrders.get(bulkOrderToken: self.bulkOrderToken) }
+
+    public func update() async throws(Lithic.Failure) -> Lithic.BulkOrderResponse {
+        try await self.contract.v1.cardBulkOrders.update(bulkOrderToken: self.bulkOrderToken, LithicContracts1.V1.CardBulkOrders.Request.Update())
     }
 }

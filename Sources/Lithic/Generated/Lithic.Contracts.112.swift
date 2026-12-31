@@ -1,25 +1,40 @@
 public import Coder
 public import IETF_RFC_9562
-import Lithic_Contracts_1
-public import Lithic_Types
-public import Lithic_Types_2
+public import Lithic_Contracts_1
+public import Lithic_Types_1
 
-extension Lithic.Path.V1.AccountHolder {
-    public struct Entity: Sendable {
+extension Lithic.Path.V1 {
+    public struct Account: Sendable {
         package let contract: LithicContracts.API
-        package let accountHolderToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        package let entityToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let accountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Lithic.Path.V1.AccountHolder {
-    public func entity(_ entityToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.AccountHolder.Entity {
-        .init(contract: contract, accountHolderToken: accountHolderToken, entityToken: entityToken)
-    }
+extension Lithic.Path.V1 {
+    public func account(_ accountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.Account { .init(contract: contract, accountToken: accountToken) }
 }
 
-extension Lithic.Path.V1.AccountHolder.Entity {
-    public func delete() async throws(Lithic.Failure) -> Lithic.EntityResponse {
-        try await self.contract.v1.accountHolders.entities.delete(accountHolderToken: self.accountHolderToken, entityToken: self.entityToken)
+extension Lithic.Path.V1.Account {
+    public func get() async throws(Lithic.Failure) -> Lithic.AccountConfiguration { try await self.contract.v1.accounts.get(accountToken: self.accountToken) }
+
+    public func update(
+        dailySpendLimit: Int64? = nil,
+        lifetimeSpendLimit: Int64? = nil,
+        monthlySpendLimit: Int64? = nil,
+        state: LithicContracts1.V1.Accounts.Request.Update.State? = nil,
+        substatus: LithicContracts1.V1.Accounts.Request.Update.Substatus? = nil,
+        comment: String? = nil
+    ) async throws(Lithic.Failure) -> Lithic.AccountConfiguration {
+        try await self.contract.v1.accounts.update(
+            accountToken: self.accountToken,
+            LithicContracts1.V1.Accounts.Request.Update(
+                dailySpendLimit: dailySpendLimit,
+                lifetimeSpendLimit: lifetimeSpendLimit,
+                monthlySpendLimit: monthlySpendLimit,
+                state: state,
+                substatus: substatus,
+                comment: comment
+            )
+        )
     }
 }

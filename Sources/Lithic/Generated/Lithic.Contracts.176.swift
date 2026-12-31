@@ -1,47 +1,40 @@
 public import Coder
-import Form_IETF_RFC_4122
+public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Lithic_Types
-public import Lithic_Types_2
 
-extension Lithic.Path.V2 {
-    public struct AuthRules: Sendable {
+extension Lithic.Path.V2.AuthRules {
+    public struct Results: Sendable {
         package let contract: LithicContracts.API
     }
 }
 
-extension Lithic.Path.V2 {
-    public var authRules: Lithic.Path.V2.AuthRules { .init(contract: contract) }
+extension Lithic.Path.V2.AuthRules {
+    public var results: Lithic.Path.V2.AuthRules.Results { .init(contract: contract) }
 }
 
-extension Lithic.Path.V2.AuthRules {
+extension Lithic.Path.V2.AuthRules.Results {
     public func list(
         endingBefore: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
         pageSize: Int64? = nil,
         startingAfter: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        cardToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        accountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        businessAccountToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        cardTags: [String: String]? = nil,
-        scope: LithicContracts.API.V2.AuthRules.Request.ListQuery.Scope? = nil,
-        eventStream: LithicContracts.API.V2.AuthRules.Request.ListQuery.EventStream? = nil,
-        eventStreams: Lithic.Joined<LithicContracts.API.V2.AuthRules.Request.ListQuery.EventStreams>? = nil
-    ) async throws(Lithic.Failure) -> LithicContracts.API.V2.AuthRules.Reply.List {
-        try await self.contract.v2.authRules.list(
-            LithicContracts.API.V2.AuthRules.Request.ListQuery(
+        eventToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        authRuleToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        begin: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        hasActions: Bool? = nil
+    ) async throws(Lithic.Failure) -> LithicContracts.API.V2.AuthRules.Results.Reply.List {
+        try await self.contract.v2.authRules.results.list(
+            LithicContracts.API.V2.AuthRules.Results.Request.ListQuery(
                 endingBefore: endingBefore,
                 pageSize: pageSize,
                 startingAfter: startingAfter,
-                cardToken: cardToken,
-                accountToken: accountToken,
-                businessAccountToken: businessAccountToken,
-                cardTags: cardTags,
-                scope: scope,
-                eventStream: eventStream,
-                eventStreams: eventStreams
+                eventToken: eventToken,
+                authRuleToken: authRuleToken,
+                begin: begin,
+                end: end,
+                hasActions: hasActions
             )
         )
     }
-
-    public func create(_ request: Lithic.CreateAuthRuleRequest) async throws(Lithic.Failure) -> Lithic.AuthRule { try await self.contract.v2.authRules.create(request) }
 }

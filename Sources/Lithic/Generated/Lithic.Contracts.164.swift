@@ -5,20 +5,16 @@ public import Lithic_Types
 public import Lithic_Types_2
 
 extension Lithic.Path.V1 {
-    public struct Hold: Sendable {
+    public struct AccountActivityStep: Sendable {
         package let contract: LithicContracts.API
-        package let holdToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let transactionToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension Lithic.Path.V1 {
-    public func hold(_ holdToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.Hold { .init(contract: contract, holdToken: holdToken) }
+    public func accountActivity(_ transactionToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Lithic.Path.V1.AccountActivityStep { .init(contract: contract, transactionToken: transactionToken) }
 }
 
-extension Lithic.Path.V1.Hold {
-    public func get() async throws(Lithic.Failure) -> Lithic.HoldTransaction { try await self.contract.v1.holds.get(holdToken: self.holdToken) }
-
-    public func void(memo: String? = nil) async throws(Lithic.Failure) -> Lithic.HoldTransaction {
-        try await self.contract.v1.holds.void(holdToken: self.holdToken, LithicContracts2.V1.Holds.Request.Void(memo: memo))
-    }
+extension Lithic.Path.V1.AccountActivityStep {
+    public func get() async throws(Lithic.Failure) -> Lithic.BaseTransactionResponse { try await self.contract.v1.accountActivity.get(transactionToken: self.transactionToken) }
 }

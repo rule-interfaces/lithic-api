@@ -6,7 +6,7 @@ public import JSON_Macros
 public import Lithic_Types_1
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct InstallmentPlanStatementResponse: Hashable, Sendable, JSON.Coded {
         public var token: String
         public var installmentPlanToken: String

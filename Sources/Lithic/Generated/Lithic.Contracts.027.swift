@@ -1,55 +1,23 @@
-public import Coder
-public import Form
-import Form_IETF_RFC_3339
-public import Form_IETF_RFC_4122
-public import IETF_RFC_3339
-public import IETF_RFC_9562
+public import IETF_RFC_4648
 public import Lithic_Contracts_1
-public import Lithic_Types
-public import Lithic_Types_1
 
 extension Lithic.Path.V1 {
-    public struct Disputes: Sendable {
+    public struct Embed: Sendable {
         package let contract: LithicContracts.API
     }
 }
 
 extension Lithic.Path.V1 {
-    public var disputes: Lithic.Path.V1.Disputes { .init(contract: contract) }
+    public var embed: Lithic.Path.V1.Embed { .init(contract: contract) }
 }
 
-extension Lithic.Path.V1.Disputes {
-    public func list(
-        status: LithicContracts1.V1.Disputes.Request.ListQuery.Status? = nil,
-        transactionTokens: Lithic.Joined<Coder::Coder.Text<IETF.RFC.`9562`.UUID>>? = nil,
-        begin: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        endingBefore: String? = nil,
-        pageSize: Int64? = nil,
-        startingAfter: String? = nil
-    ) async throws(Lithic.Failure) -> LithicContracts1.V1.Disputes.Reply.List {
-        try await self.contract.v1.disputes.list(
-            LithicContracts1.V1.Disputes.Request.ListQuery(
-                status: status,
-                transactionTokens: transactionTokens,
-                begin: begin,
-                end: end,
-                endingBefore: endingBefore,
-                pageSize: pageSize,
-                startingAfter: startingAfter
-            )
-        )
-    }
-
-    public func create(
-        amount: Int64,
-        reason: LithicContracts1.V1.Disputes.Request.Create.Reason,
-        transactionToken: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-        customerFiledDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        customerNote: String? = nil
-    ) async throws(Lithic.Failure) -> Lithic.DisputeV1 {
-        try await self.contract.v1.disputes.create(
-            LithicContracts1.V1.Disputes.Request.Create(amount: amount, reason: reason, transactionToken: transactionToken, customerFiledDate: customerFiledDate, customerNote: customerNote)
-        )
+extension Lithic.Path.V1.Embed {
+    public func get(
+        session: String,
+        type: LithicContracts1.V1.EmbedValue.Request.GetQuery.TypeValue,
+        styles: IETF.RFC.`4648`.Base64.Bytes? = nil,
+        configuration: IETF.RFC.`4648`.Base64.Bytes? = nil
+    ) async throws(Lithic.Failure) -> String {
+        try await self.contract.v1.embedValue.get(LithicContracts1.V1.EmbedValue.Request.GetQuery(session: session, type: type, styles: styles, configuration: configuration))
     }
 }

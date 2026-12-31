@@ -5,7 +5,7 @@ import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Lithic {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct CardholderAuthentication: Hashable, Sendable, JSON.Coded {
         public var authenticationResult: Lithic.CardholderAuthentication.AuthenticationResult
         public var authenticationMethod: Lithic.CardholderAuthentication.AuthenticationMethod

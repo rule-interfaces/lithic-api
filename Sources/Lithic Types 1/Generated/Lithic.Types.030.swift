@@ -1182,7 +1182,7 @@ extension Lithic.Authentication {
 }
 
 extension Lithic.Authentication {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Transaction: Hashable, Sendable, JSON.Coded {
         public var amount: Double
         public var currency: String
