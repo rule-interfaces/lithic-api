@@ -1,5 +1,6 @@
 {
   "namespace": "Lithic",
+  "description": "Tests/Fixtures/openapi.yaml",
   "operations": {
     "GET /v1/account_holders": "list",
     "GET /v1/accounts": "list",
