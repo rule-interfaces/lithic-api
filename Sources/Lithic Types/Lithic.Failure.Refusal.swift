@@ -43,16 +43,15 @@ extension Lithic.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Lithic.Failure.Explanation.coder.serialize(
-                .init(message: reason, debuggingRequestId: debuggingRequestId),
-                into: &text
+            text = try Lithic.Failure.Explanation.coder.serialize(
+                .init(message: reason, debuggingRequestId: debuggingRequestId)
             )
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
