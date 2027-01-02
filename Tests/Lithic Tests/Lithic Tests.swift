@@ -25,7 +25,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: `Lithic.API Tests`.card.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](bitPatterns: `Lithic.API Tests`.card.utf8))
             }
             let client = try Lithic.client(at: Lithic.sandbox(), key: "the-key", over: network)
             _ = try await Lithic.Path(Lithic.API(over: client)).v1.cards.searchByPan.create(pan: "4111111289144142")
@@ -35,7 +35,7 @@
             #expect(request.target.reference == "https://sandbox.lithic.com/v1/cards/search_by_pan")
             #expect(request.headers[.authorization].map(\.text) == ["the-key"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
-            #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"pan":"4111111289144142"}"#)
+            #expect(Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"{"pan":"4111111289144142"}"#)
         }
     }
 #endif

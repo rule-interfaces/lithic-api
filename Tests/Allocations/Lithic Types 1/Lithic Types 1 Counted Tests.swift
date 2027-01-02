@@ -11,7 +11,7 @@
         @Test
         func `Lithic Alternatives parse`() {
             let alternatives = Lithic.Alternatives<Swift.Bool>(read: { _ throws(JSON.Error) in true }, write: { _ throws(JSON.Error) in JSON.null })
-            let sample = "{}".utf8.map(Byte.init(bitPattern:))
+            let sample = [Byte](utf8: "{}")
             Self.record("Lithic.Alternatives.parse(_:)", expected: 0) {
                 let bytes = sample
                 let span = bytes.span
