@@ -1,0 +1,3 @@
+Card numbers, CVVs, PIN blocks, payment credentials, signing secrets, bank account numbers, government ids and the API key show as `hidden` in a description or a dump, and `Lithic.Failure` hides a long run of digits in Lithic's words. The values themselves, once taken out of their type, print as any text. The embed calls give Lithic's card page as text, which can hold a card's details: do not log it.
+
+`Lithic.origin()` is production, where calls move real money; `Lithic.sandbox()` is Lithic's sandbox. `swift run --traits Generator "Lithic Generator" generate --description Tests/Fixtures/openapi.yaml` writes the code again, and `coverage` in the place of `generate` lists what is missing.
